@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AIRCON MO — Magkano ba talaga ang aircon mo kada buwan?</title>
+<meta name="description" content="Ang aircon ang pinakamalaking kumakain sa Meralco bill mo tuwing tag-init. Ilagay ang horsepower, oras kada gabi, at Meralco rate — makikita mo kung magkano ang aircon mo per gabi, kada buwan, at kung magkano ang matitipid mo sa inverter o sa mas mataas na temp. May ready-to-paste na AI prompt para sa personalized na tips." />
+<meta property="og:title" content="AIRCON MO — Magkano ba talaga ang aircon mo kada buwan?" />
+<meta property="og:description" content="Ang aircon, hindi ang ilaw, ang dahilan bakit tumataas ang bill tuwing summer. Ilagay ang HP, oras, at rate — makikita mo ang totoong gastos at kung saan ka makakatipid." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://elonph2025.github.io/aircon-mo/" />
+<style>
+  :root {
+    --cream: #FAF9F7;
+    --cream-2: #F4F2EE;
+    --ink: #1F1E1C;
+    --ink-soft: #57534E;
+    --ink-faint: #8A857E;
+    --terra: #C96442;
+    --terra-soft: #E5D3CA;
+    --line: #E7E3DD;
+    --good: #4E6B4C;
+    --warn: #B0703A;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 56px 24px 96px; }
+  header { margin-bottom: 40px; }
+  .kicker {
+    font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--terra); font-weight: 600; margin-bottom: 14px;
+  }
+  h1 { font-size: 40px; line-height: 1.12; font-weight: 700; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .lede { font-size: 18px; color: var(--ink-soft); margin: 0; max-width: 60ch; }
+
+  .card {
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px;
+    padding: 28px; margin-bottom: 24px;
+  }
+  .card h2 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); font-weight: 600; margin: 0 0 4px; }
+  .card .hint { font-size: 14px; color: var(--ink-faint); margin: 0 0 20px; }
+
+  .row { display: grid; grid-template-columns: 1fr 150px; gap: 14px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .row:last-of-type { border-bottom: none; }
+  .row label { font-size: 15px; font-weight: 500; }
+  .row label small { display: block; font-size: 12.5px; color: var(--ink-faint); font-weight: 400; }
+
+  .peso { position: relative; }
+  .peso::before { content: "\20B1"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-faint); font-size: 15px; }
+  input[type="number"], input[type="text"] {
+    width: 100%; padding: 10px 12px; font-size: 15px; font-family: inherit;
+    border: 1px solid var(--line); border-radius: 9px; background: var(--cream); color: var(--ink);
+    text-align: right; -moz-appearance: textfield;
+  }
+  .peso input { padding-left: 26px; }
+  input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  input:focus { outline: none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(201,100,66,0.12); background: #fff; }
+
+  select {
+    width: 100%; padding: 10px 12px; font-size: 15px; font-family: inherit;
+    border: 1px solid var(--line); border-radius: 9px; background: var(--cream); color: var(--ink);
+    text-align: right; cursor: pointer;
+  }
+  select:focus { outline: none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(201,100,66,0.12); background: #fff; }
+
+  .seg { display: inline-flex; background: var(--cream); border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 2px; }
+  .seg button {
+    border: none; background: transparent; font-family: inherit; font-size: 13.5px; font-weight: 500;
+    color: var(--ink-soft); padding: 7px 13px; border-radius: 7px; cursor: pointer; transition: all .12s;
+  }
+  .seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.06); font-weight: 600; }
+
+  .result { background: var(--ink); color: #fff; border-radius: 16px; padding: 32px; margin-bottom: 24px; }
+  .result .big-label { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #B8B2A9; margin-bottom: 8px; }
+  .big-number { font-size: 52px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .big-number small { font-size: 19px; font-weight: 500; color: #B8B2A9; }
+  .submetrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+  .submetric { background: rgba(255,255,255,0.07); border-radius: 11px; padding: 15px; }
+  .submetric .v { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .submetric .l { font-size: 12px; color: #B8B2A9; margin-top: 3px; line-height: 1.35; }
+
+  .verdicts { display: flex; flex-direction: column; gap: 12px; }
+  .verdict { display: flex; gap: 13px; padding: 16px 18px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 15px; }
+  .verdict .dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; margin-top: 8px; }
+  .verdict.good .dot { background: var(--good); }
+  .verdict.warn .dot { background: var(--warn); }
+  .verdict.info .dot { background: var(--terra); }
+  .verdict b { font-weight: 600; }
+
+  .prompt-card { background: var(--cream-2); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+  .prompt-card h2 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terra); font-weight: 600; margin: 0 0 6px; }
+  .prompt-card p.sub { font-size: 14px; color: var(--ink-soft); margin: 0 0 18px; }
+  pre#prompt {
+    white-space: pre-wrap; word-wrap: break-word; background: #fff; border: 1px solid var(--line);
+    border-radius: 11px; padding: 20px; font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13.5px; line-height: 1.6; color: var(--ink); margin: 0 0 16px; max-height: 340px; overflow-y: auto;
+  }
+  button.copy {
+    background: var(--terra); color: #fff; border: none; border-radius: 10px; padding: 13px 22px;
+    font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; transition: background .15s;
+  }
+  button.copy:hover { background: #b3573a; }
+  button.copy.done { background: var(--good); }
+
+  footer { margin-top: 48px; text-align: center; font-size: 13.5px; color: var(--ink-faint); line-height: 1.7; }
+  footer a { color: var(--terra); text-decoration: none; }
+  .disclaimer { font-size: 12.5px; color: var(--ink-faint); margin-top: 8px; }
+
+  @media (max-width: 560px) {
+    h1 { font-size: 31px; }
+    .wrap { padding: 40px 18px 72px; }
+    .card, .result, .prompt-card { padding: 22px; }
+    .row { grid-template-columns: 1fr 128px; }
+    .submetrics { grid-template-columns: 1fr; }
+    .big-number { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Aircon Mo // Tool #35</div>
+    <h1>Magkano ba talaga ang aircon mo kada buwan?</h1>
+    <p class="lede">Tuwing tag-init, hindi ang ilaw ang dahilan bakit nag-doble ang Meralco bill mo — ang aircon. Ilagay ang detalye sa ibaba at makikita mo ang totoong gastos, kada gabi at kada buwan.</p>
+  </header>
+
+  <div class="card">
+    <h2>Aircon mo</h2>
+    <p class="hint">Kung hindi mo alam ang wattage, piliin na lang ang horsepower — may tantiya na kami. Nasa nameplate o manual ang exact na watts kung gusto mong i-check.</p>
+
+    <div class="row">
+      <label>Klase ng aircon<small>Inverter ang mas matipid kapag matagal na naka-on</small></label>
+      <div class="seg" id="segType">
+        <button data-v="noninv" class="on">Window/Non-inv</button>
+        <button data-v="inv">Inverter</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>Horsepower (HP)<small>Karaniwan: 0.75 sa maliit na kwarto, 1.0–1.5 sa sala</small></label>
+      <select id="hp">
+        <option value="0.5">0.5 HP</option>
+        <option value="0.75" selected>0.75 HP</option>
+        <option value="1.0">1.0 HP</option>
+        <option value="1.5">1.5 HP</option>
+        <option value="2.0">2.0 HP</option>
+        <option value="custom">Alam ko ang watts</option>
+      </select>
+    </div>
+
+    <div class="row" id="wattRow" style="display:none;">
+      <label>Wattage<small>Nasa nameplate/sticker ng aircon, hal. 840 W</small></label>
+      <input type="number" id="watt" inputmode="numeric" placeholder="840" />
+    </div>
+
+    <div class="row">
+      <label>Oras na naka-on kada araw<small>Ilang oras bawat gabi/araw talagang tumatakbo</small></label>
+      <input type="number" id="hours" inputmode="decimal" value="8" />
+    </div>
+
+    <div class="row">
+      <label>Araw na ginagamit kada buwan<small>Araw-araw = 30. Weekend lang = ~8</small></label>
+      <input type="number" id="days" inputmode="numeric" value="30" />
+    </div>
+
+    <div class="row peso">
+      <label>Meralco rate kada kWh<small>Nasa bill mo (Total ÷ kWh used). Default: kasalukuyang tantiya</small></label>
+      <input type="number" id="rate" inputmode="decimal" value="12.50" step="0.01" />
+    </div>
+  </div>
+
+  <div class="result" id="result">
+    <div class="big-label">Gastos ng aircon mo kada buwan</div>
+    <div class="big-number">&#8369;<span id="perMonth">0</span> <small>/ buwan</small></div>
+    <div class="submetrics">
+      <div class="submetric"><div class="v">&#8369;<span id="perNight">0</span></div><div class="l">kada araw na gamit</div></div>
+      <div class="submetric"><div class="v"><span id="kwhMonth">0</span> kWh</div><div class="l">konsumo kada buwan</div></div>
+      <div class="submetric"><div class="v">&#8369;<span id="perYear">0</span></div><div class="l">kada taon (kung ganito buong taon)</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Ano'ng ibig sabihin nito</h2>
+    <p class="hint">Base sa numero mo — hindi hula, kundi kalkulasyon.</p>
+    <div class="verdicts" id="verdicts"></div>
+  </div>
+
+  <div class="prompt-card">
+    <h2>Personalized na tips mula sa AI</h2>
+    <p class="sub">I-copy ito, i-paste sa Claude, ChatGPT, o kahit anong AI. Sasagutin ka nito base mismo sa aircon at bill mo.</p>
+    <pre id="prompt"></pre>
+    <button class="copy" id="copyBtn">Copy prompt</button>
+  </div>
+
+  <footer>
+    <div>Aircon Mo — bahagi ng serye ng maliliit na tool para sa gastos ng pamilyang Pinoy.</div>
+    <div class="disclaimer">Tantiya lang ang resulta base sa karaniwang wattage kada HP at sa rate na inilagay mo. Nag-iiba ang totoong konsumo depende sa init ng kwarto, setting ng temperatura, edad ng unit, at pag-defrost. Para sa eksaktong bayad, tingnan ang aktwal na kWh sa Meralco bill mo.</div>
+  </footer>
+</div>
+
+<script>
+  // Typical power draw (watts) per HP, running average.
+  // Non-inverter draws near rated compressor load whenever the compressor is on
+  // (cycles on/off), inverter modulates and averages lower over a night's run.
+  var WATT_NONINV = { "0.5": 500, "0.75": 700, "1.0": 1000, "1.5": 1400, "2.0": 1900 };
+  var WATT_INV    = { "0.5": 350, "0.75": 500, "1.0": 700,  "1.5": 1000, "2.0": 1350 };
+
+  var type = "noninv";
+  var els = {
+    hp: document.getElementById("hp"),
+    wattRow: document.getElementById("wattRow"),
+    watt: document.getElementById("watt"),
+    hours: document.getElementById("hours"),
+    days: document.getElementById("days"),
+    rate: document.getElementById("rate")
+  };
+
+  function num(v, d){ var n = parseFloat(v); return (isNaN(n) || n < 0) ? d : n; }
+
+  function peso(n){
+    return n.toLocaleString("en-PH", { maximumFractionDigits: 0 });
+  }
+  function peso1(n){
+    return n.toLocaleString("en-PH", { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+  }
+
+  function currentWatts(){
+    var hp = els.hp.value;
+    if (hp === "custom"){
+      return num(els.watt.value, 0);
+    }
+    var table = (type === "inv") ? WATT_INV : WATT_NONINV;
+    return table[hp] || 0;
+  }
+
+  function calc(){
+    var watts = currentWatts();
+    var hours = num(els.hours.value, 0);
+    var days  = num(els.days.value, 0);
+    var rate  = num(els.rate.value, 0);
+
+    var kwhDay   = watts / 1000 * hours;
+    var kwhMonth = kwhDay * days;
+    var costDay   = kwhDay * rate;
+    var costMonth = kwhMonth * rate;
+    var costYear  = costMonth * 12;
+
+    document.getElementById("perMonth").textContent = peso(costMonth);
+    document.getElementById("perNight").textContent = peso1(costDay);
+    document.getElementById("kwhMonth").textContent = peso1(kwhMonth);
+    document.getElementById("perYear").textContent  = peso(costYear);
+
+    renderVerdicts({ watts:watts, hours:hours, days:days, rate:rate, kwhMonth:kwhMonth, costMonth:costMonth, costDay:costDay });
+    renderPrompt({ watts:watts, hours:hours, days:days, rate:rate, kwhMonth:kwhMonth, costMonth:costMonth, costDay:costDay });
+  }
+
+  function renderVerdicts(d){
+    var v = [];
+    var hpLabel = els.hp.value === "custom" ? (d.watts + " W") : (els.hp.value + " HP");
+    var typeLabel = (type === "inv") ? "inverter" : "non-inverter";
+
+    v.push({ c:"info", h:"Ito ang bahagi ng aircon sa bill mo",
+      t:"Ang <b>&#8369;" + peso(d.costMonth) + " kada buwan</b> na ito ay dagdag sa lahat ng iba mong appliance. Sa karaniwang bahay, ang aircon ang pinakamalaking iisang kumakain ng kuryente tuwing tag-init." });
+
+    // One degree warmer ~ 3-6% less compressor work; use ~5% as a communicable figure.
+    var saveTemp = d.costMonth * 0.05;
+    if (d.costMonth > 0){
+      v.push({ c:"good", h:"Itaas ng 1&deg;C ang temp",
+        t:"Bawat 1&deg;C na pagtaas ng setting (hal. 24&deg;C imbes na 23&deg;C) ay mga <b>5% na tipid</b> — tantiya na &#8369;" + peso(saveTemp) + " kada buwan — at halos hindi mo mararamdaman ang pinagkaiba." });
+    }
+
+    if (type === "noninv"){
+      var invWatts = WATT_INV[els.hp.value] || (d.watts * 0.7);
+      if (els.hp.value !== "custom"){
+        var invMonth = invWatts / 1000 * d.hours * d.days * d.rate;
+        var invSave = d.costMonth - invMonth;
+        if (invSave > 0){
+          v.push({ c:"info", h:"Kung inverter sana ito",
+            t:"Sa parehong gamit, ang inverter na bersyon ay mga <b>&#8369;" + peso(invMonth) + " kada buwan</b> — tipid na &#8369;" + peso(invSave) + "/buwan. Hindi ibig sabihin bibili ka agad, pero ito ang totoong pinagkaiba kapag matagal kang naka-on gabi-gabi." });
+        }
+      }
+    } else {
+      v.push({ c:"good", h:"Inverter ka — panatilihin lang naka-on",
+        t:"Ang inverter ay pinaka-matipid kapag tuluy-tuloy na tumatakbo, hindi kapag paulit-ulit na binubuksan-sinasara. Iwasan ang madalas na on/off." });
+    }
+
+    if (d.hours >= 10){
+      v.push({ c:"warn", h:"Matagal ang oras mo",
+        t:"<b>" + peso1(d.hours) + " oras kada araw</b> ang inilagay mo. Ang timer o sleep mode na papatay pagkalipas ng 5&ndash;6 oras (kapag malamig na ang kwarto) ang isa sa pinakamalaking tipid na hindi mo mapapansin sa tulog." });
+    }
+
+    var html = "";
+    for (var i=0;i<v.length;i++){
+      html += '<div class="verdict '+v[i].c+'"><span class="dot"></span><div><b>'+v[i].h+'</b><br>'+v[i].t+'</div></div>';
+    }
+    document.getElementById("verdicts").innerHTML = html;
+  }
+
+  function renderPrompt(d){
+    var hpLabel = els.hp.value === "custom" ? (d.watts + " watts") : (els.hp.value + " HP (~" + d.watts + "W)");
+    var typeLabel = (type === "inv") ? "inverter" : "non-inverter (window/split)";
+    var p =
+"Tulungan mo akong bawasan ang gastos sa aircon ko. Ito ang totoong detalye:\n\n" +
+"- Klase: " + typeLabel + "\n" +
+"- Laki: " + hpLabel + "\n" +
+"- Gamit: " + peso1(d.hours) + " oras kada araw, " + d.days + " araw kada buwan\n" +
+"- Meralco rate ko: ₱" + d.rate.toFixed(2) + " kada kWh\n" +
+"- Tinantiya kong gastos: ₱" + peso(d.costMonth) + " kada buwan (" + peso1(d.kwhMonth) + " kWh)\n\n" +
+"Gusto kong malaman:\n" +
+"1. Realistic ba ang ₱" + peso(d.costMonth) + "/buwan para sa ganitong setup, o mataas/mababa?\n" +
+"2. Ano ang 3 pinaka-epektibong paraan para mabawasan ito nang HINDI ko binabawasan nang sobra ang ginhawa? (hal. temp setting, timer, paglilinis ng filter, curtain/insulation)\n" +
+"3. Ilang ₱ kada buwan ang matitipid ko sa bawat suhestyon, base sa numero ko sa itaas?\n" +
+"4. Sa aking oras ng gamit, sulit ba talaga ang magpalit sa inverter? Ilang buwan bago ma-recover ang halaga?\n\n" +
+"Gawing praktikal at Pilipinas-based ang mga sagot. Ipakita ang math sa mga tipid.";
+    document.getElementById("prompt").textContent = p;
+  }
+
+  // events
+  document.getElementById("segType").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    type = b.getAttribute("data-v");
+    var btns = this.querySelectorAll("button");
+    for (var i=0;i<btns.length;i++) btns[i].classList.remove("on");
+    b.classList.add("on");
+    calc();
+  });
+  els.hp.addEventListener("change", function(){
+    els.wattRow.style.display = (els.hp.value === "custom") ? "grid" : "none";
+    calc();
+  });
+  ["watt","hours","days","rate"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", calc);
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var txt = document.getElementById("prompt").textContent;
+    var btn = this;
+    function done(){ btn.textContent = "Copied!"; btn.classList.add("done"); setTimeout(function(){ btn.textContent="Copy prompt"; btn.classList.remove("done"); },1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){
+        var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select();
+        try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); done();
+      });
+    } else {
+      var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select();
+      try{document.execCommand("copy");}catch(e){} document.body.removeChild(ta); done();
+    }
+  });
+
+  calc();
+</script>
+</body>
+</html>
